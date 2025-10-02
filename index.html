@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi PWA 🚀</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0000ff" />
+</head>
+<body>
+  <h1>Bienvenido a mi PWA 🚀</h1>
+  <p>Pulsa el botón para contar clics:</p>
+  <button id="boton">Clics: 0</button>
+
+  <script>
+    let contador = 0;
+    const boton = document.getElementById("boton");
+    boton.addEventListener("click", () => {
+      contador++;
+      boton.textContent = "Clics: " + contador;
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registrado ✅"));
+    }
+  </script>
+</body>
+</html>
